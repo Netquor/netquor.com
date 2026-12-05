@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netquor Apps customer dashboard mock-ups</title>
+<!-- Mock-up only, made-up data. Three directions for the customer dashboard (account.netquor.com/dashboard).
+     Open with ?c=a (command center), ?c=b (stage), ?c=c (today feed). Same tokens as theme.css in netquor-apps. -->
+<style>
+@font-face { font-family: Geist; font-weight: 400; src: url("../web/node_modules/@fontsource/geist/files/geist-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: Geist; font-weight: 500; src: url("../web/node_modules/@fontsource/geist/files/geist-latin-500-normal.woff2") format("woff2"); }
+:root { --bg:#12161c; --s1:#1b212b; --s2:#222a36; --line:rgba(234,241,248,.09); --line2:rgba(234,241,248,.16); --ink:#eaf1f8; --ink2:#a2aebf; --ink3:#8794a7; --accent:#2f8fe0; --accent-t:#5eaaf0; --good:#4ec9a0; --warn:#e0b94a; --bad:#ff7b80; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; --ease:cubic-bezier(.2,.7,.2,1); }
+* { box-sizing:border-box; }
+html,body { margin:0; }
+body { background:var(--bg); color:var(--ink); font:400 15px/1.5 Geist,"IBM Plex Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:var(--accent-t); text-decoration:none; }
+.view { display:none; min-height:100vh; position:relative; isolation:isolate; overflow:clip; }
+body[data-c="a"] #a { display:grid; grid-template-columns:240px 1fr; } body[data-c="b"] #b, body[data-c="c"] #c { display:block; }
+.mono { font-family:var(--mono); }
+.pill { display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:2px 10px; border-radius:999px; background:rgba(94,170,240,.14); color:#8ec4f5; }
+.pill.ok { background:rgba(78,201,160,.14); color:var(--good); } .pill.warn { background:rgba(224,185,74,.15); color:var(--warn); } .pill.bad { background:rgba(255,123,128,.14); color:var(--bad); }
+.pill i { width:6px; height:6px; border-radius:50%; background:currentColor; }
+.btn { display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:0 16px; border-radius:999px; border:1px solid var(--line2); color:var(--ink); background:transparent; font:500 14px Geist,sans-serif; cursor:pointer; }
+.btn.p { background:var(--accent); border-color:var(--accent); color:#06101a; }
+.card { background:var(--s1); border:1px solid var(--line); border-radius:16px; padding:20px; }
+.lab { font:400 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink3); }
+h1,h2,h3 { margin:0; font-weight:500; letter-spacing:-.03em; }
+.ico { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:rgba(94,170,240,.12); color:var(--accent-t); flex:none; }
+.ico svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.spark { width:100%; height:34px; } .spark path { fill:none; stroke:var(--accent-t); stroke-width:1.6; } .spark .f { fill:rgba(94,170,240,.12); stroke:none; }
+.photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+/* ---------- A: command center ---------- */
+
+#a aside { border-right:1px solid var(--line); padding:20px 14px; display:flex; flex-direction:column; gap:4px; position:sticky; top:0; height:100vh; background:#10141a; }
+#a .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:18px; letter-spacing:-.04em; padding:4px 10px 18px; }
+#a .brand img { width:30px; }
+#a aside a { display:flex; align-items:center; gap:12px; padding:9px 12px; border-radius:10px; color:var(--ink2); font-size:14px; }
+#a aside a.on { background:rgba(94,170,240,.12); color:var(--ink); }
+#a aside a svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+#a aside .sp { flex:1; }
+#a aside .me { display:flex; gap:10px; align-items:center; padding:12px 10px; border-top:1px solid var(--line); font-size:13px; color:var(--ink2); }
+#a .av { width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,#2f8fe0,#5eaaf0); color:#06101a; display:grid; place-items:center; font-weight:600; font-size:13px; }
+#a main { padding:28px 40px 60px; max-width:1180px; width:100%; }
+#a .top { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:22px; }
+#a h1 { font-size:32px; } #a .top p { margin:6px 0 0; color:var(--ink2); }
+#a .acct { text-align:right; } #a .acct b { font:500 15px var(--mono); letter-spacing:.04em; display:block; margin-top:4px; }
+#a .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:26px; }
+#a .stat b { display:block; font-size:28px; font-weight:500; letter-spacing:-.04em; margin:8px 0 2px; } #a .stat small { color:var(--ink3); }
+#a .sec { display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; }
+#a .sec h2 { font-size:19px; }
+#a .prods { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+#a .prod { display:flex; flex-direction:column; gap:12px; position:relative; transition:transform .2s var(--ease),border-color .2s; }
+#a .prod:hover { transform:translateY(-2px); border-color:rgba(94,170,240,.4); }
+#a .prod .h { display:flex; gap:12px; align-items:center; } #a .prod h3 { font-size:16px; } #a .prod .h small { color:var(--ink3); display:block; font-size:12.5px; }
+#a .prod .meta { display:flex; justify-content:space-between; font-size:13px; color:var(--ink2); }
+#a .prod .foot { display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
+#a .cols { display:grid; grid-template-columns:1.4fr 1fr; gap:14px; }
+#a .feed div { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); font-size:14px; } #a .feed div:last-child { border:0; }
+#a .feed time { margin-left:auto; color:var(--ink3); font-size:12.5px; white-space:nowrap; }
+#a .dot { width:8px; height:8px; border-radius:50%; background:var(--accent-t); margin-top:7px; flex:none; } #a .dot.w { background:var(--warn); } #a .dot.g { background:var(--good); }
+#a .add { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+#a .addc { position:relative; border-radius:16px; overflow:hidden; min-height:150px; border:1px solid var(--line); display:flex; align-items:flex-end; }
+#a .addc::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(18,22,28,.25),rgba(18,22,28,.92)); }
+#a .addc div { position:relative; z-index:1; padding:16px; } #a .addc b { display:block; font-size:16px; } #a .addc span { color:var(--ink2); font-size:13px; }
+
+/* ---------- B: stage ---------- */
+#b { background:radial-gradient(1200px 520px at 50% -10%,rgba(47,143,224,.16),transparent 70%),var(--bg); }
+#b .nav { display:flex; align-items:center; gap:28px; padding:16px 40px; border-bottom:1px solid var(--line); }
+#b .nav .brand { display:flex; gap:10px; align-items:center; font-weight:600; font-size:18px; letter-spacing:-.04em; margin-right:12px; } #b .nav .brand img { width:28px; }
+#b .nav a { color:var(--ink2); font-size:14px; } #b .nav a.on { color:var(--ink); } #b .nav .r { margin-left:auto; display:flex; gap:14px; align-items:center; }
+#b .hero { position:relative; padding:56px 40px 24px; max-width:1240px; margin:auto; display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; }
+#b .orb { position:absolute; right:3%; top:-30px; width:340px; height:340px; z-index:-1; opacity:.8; border-radius:50%; background:radial-gradient(circle at 35% 30%,#33445a,#171d26 62%); box-shadow:0 0 0 1px rgba(94,170,240,.15),0 40px 120px -20px rgba(47,143,224,.35); display:grid; place-items:center; }
+#b .orb img { width:110px; opacity:.55; }
+#b .hero h1 { font-size:clamp(34px,4.6vw,58px); line-height:1.03; letter-spacing:-.045em; font-weight:400; }
+#b .hero h1 em { font-style:normal; color:var(--accent-t); }
+#b .hero p { color:var(--ink2); max-width:34rem; margin:16px 0 22px; font-size:17px; }
+#b .acts { display:flex; gap:10px; flex-wrap:wrap; }
+#b .glance { display:grid; gap:10px; }
+#b .glance .card { display:flex; justify-content:space-between; align-items:center; background:rgba(27,33,43,.72); backdrop-filter:blur(6px); padding:14px 18px; }
+#b .glance b { font-weight:500; font-size:16px; } #b .glance small { color:var(--ink3); display:block; }
+#b .stage { max-width:1240px; margin:20px auto 0; padding:0 40px 70px; }
+#b .row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+#b .pc { position:relative; border-radius:20px; overflow:hidden; min-height:300px; border:1px solid var(--line2); display:flex; align-items:flex-end; transition:transform .25s var(--ease); }
+#b .pc:hover { transform:translateY(-3px); }
+#b .pc::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(18,22,28,.35) 0%,rgba(18,22,28,.82) 42%,rgba(18,22,28,.97) 100%); }
+#b .pc .in { position:relative; z-index:1; padding:20px; width:100%; }
+#b .pc .tag .pill { background:rgba(18,22,28,.8); } #b .pc .tag .lab { color:var(--ink2); } #b .pc .tag { position:absolute; z-index:1; top:16px; left:16px; right:16px; display:flex; justify-content:space-between; }
+#b .pc h3 { font-size:22px; } #b .pc p { margin:4px 0 14px; color:var(--ink2); font-size:14px; }
+#b .pc .stat { display:flex; gap:22px; margin-bottom:14px; font-size:13px; color:var(--ink2); } #b .pc .stat b { color:var(--ink); font:500 16px Geist; display:block; }
+#b .ttl { margin:42px 0 14px; display:flex; justify-content:space-between; align-items:baseline; } #b .ttl h2 { font-size:22px; font-weight:400; letter-spacing:-.035em; }
+#b .mini { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+#b .mini .card { display:flex; gap:12px; align-items:center; padding:16px; } #b .mini b { display:block; font-weight:500; } #b .mini small { color:var(--ink3); }
+
+/* ---------- C: today feed ---------- */
+#c .wrap { max-width:860px; margin:0 auto; padding:28px 24px 80px; }
+#c .bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:34px; } #c .bar .brand { display:flex; gap:10px; align-items:center; font-weight:600; font-size:18px; letter-spacing:-.04em; } #c .bar img { width:28px; }
+#c .bar nav { display:flex; gap:20px; font-size:14px; } #c .bar nav a { color:var(--ink2); }
+#c h1 { font-size:40px; letter-spacing:-.045em; font-weight:400; } #c .sub { color:var(--ink2); margin:8px 0 28px; font-size:17px; }
+#c .need { display:grid; gap:10px; margin-bottom:34px; }
+#c .nd { display:flex; gap:14px; align-items:center; padding:16px 18px; border-radius:16px; border:1px solid var(--line); background:var(--s1); position:relative; overflow:hidden; }
+#c .nd::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent-t); } #c .nd.w::before { background:var(--warn); } #c .nd.g::before { background:var(--good); }
+#c .nd div b { display:block; font-weight:500; } #c .nd div small { color:var(--ink2); } #c .nd .btn { margin-left:auto; }
+#c .lab2 { margin:34px 0 12px; }
+#c .list { background:var(--s1); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+#c .li { display:grid; grid-template-columns:40px 1.4fr 1fr 110px auto; gap:16px; align-items:center; padding:16px 20px; border-bottom:1px solid var(--line); } #c .li:last-child { border:0; }
+#c .li b { font-weight:500; display:block; } #c .li small { color:var(--ink3); } #c .li span { color:var(--ink2); font-size:14px; }
+#c .bill { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+#c .bill .big { font-size:34px; font-weight:400; letter-spacing:-.045em; margin:8px 0 2px; }
+#c .rep { display:flex; gap:16px; align-items:center; }
+#c .rep .ph { width:64px; height:64px; border-radius:50%; overflow:hidden; position:relative; flex:none; }
+#c .more { display:flex; flex-wrap:wrap; gap:10px; } #c .more a { padding:8px 16px; border:1px solid var(--line2); border-radius:999px; color:var(--ink2); font-size:14px; }
+</style></head>
+<body data-c="a">
+<script>document.body.dataset.c = new URLSearchParams(location.search).get("c") || "a";</script>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+ <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+ <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 5a3.2 3.2 0 0 1 0 6M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+ <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7v5M12 12 6 17M12 12l6 5"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
+ <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+</defs></svg>
+
+<!-- ============ A: command center ============ -->
+<div class="view" id="a">
+ <aside>
+  <div class="brand"><img src="../brand/nq-emblem.svg" alt="">Netquor</div>
+  <a class="on" href="#"><svg><use href="#i-home"/></svg>Dashboard</a>
+  <a href="#"><svg><use href="#i-box"/></svg>Services</a>
+  <a href="#"><svg><use href="#i-card"/></svg>Billing</a>
+  <a href="#"><svg><use href="#i-chat"/></svg>Support</a>
+  <a href="#"><svg><use href="#i-people"/></svg>Team</a>
+  <a href="#"><svg><use href="#i-lock"/></svg>Security</a>
+  <a href="#"><svg><use href="#i-bell"/></svg>Notifications</a>
+  <div class="sp"></div>
+  <div class="me"><div class="av">AL</div><div>Ava Lindqvist<br><small style="color:var(--ink3)">Owner · Acme Dental</small></div></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1>Good morning, Ava</h1><p>Everything at Acme Dental is running. Two things could use a look.</p></div>
+   <div class="acct"><span class="lab">Account number</span><b>NQ-48217-0093</b><small style="color:var(--ink3)">The number support asks for first</small></div>
+  </div>
+  <div class="stats">
+   <div class="card stat"><span class="lab">Status</span><b style="color:var(--good)">All clear</b><small>5 of 5 services up</small></div>
+   <div class="card stat"><span class="lab">Next invoice</span><b>$412.00</b><small>Due Dec 18 · Visa 4242</small></div>
+   <div class="card stat"><span class="lab">Open cases</span><b>1</b><small>Reply from Sam, 2h ago</small></div>
+   <div class="card stat"><span class="lab">Calls answered</span><b>38</b><small>This week, by Netquor Phone</small></div>
+  </div>
+  <div class="sec"><h2>Your products</h2><a href="#">Manage all</a></div>
+  <div class="prods">
+   <div class="card prod"><div class="h"><div class="ico"><svg><use href="#i-net"/></svg></div><div><h3>Netquor SDN</h3><small>Managed network · 3 sites</small></div></div>
+     <svg class="spark" viewBox="0 0 200 34" preserveAspectRatio="none"><path class="f" d="M0 34L0 22 20 20 40 24 60 14 80 18 100 10 120 16 140 8 160 12 180 6 200 9 200 34z"/><path d="M0 22L20 20 40 24 60 14 80 18 100 10 120 16 140 8 160 12 180 6 200 9"/></svg>
+     <div class="meta"><span>Uptime 99.99%</span><span>412 Mbps peak</span></div>
+     <div class="foot"><span class="pill ok"><i></i>Healthy</span><a class="btn" href="#">Open</a></div></div>
+   <div class="card prod"><div class="h"><div class="ico"><svg><use href="#i-phone"/></svg></div><div><h3>Netquor Phone</h3><small>Early access · 2 numbers</small></div></div>
+     <svg class="spark" viewBox="0 0 200 34" preserveAspectRatio="none"><path class="f" d="M0 34L0 28 25 22 50 26 75 12 100 20 125 8 150 18 175 10 200 14 200 34z"/><path d="M0 28L25 22 50 26 75 12 100 20 125 8 150 18 175 10 200 14"/></svg>
+     <div class="meta"><span>38 calls this week</span><span>3 follow-ups</span></div>
+     <div class="foot"><span class="pill ok"><i></i>Answering</span><a class="btn" href="#">Open</a></div></div>
+   <div class="card prod"><div class="h"><div class="ico"><svg><use href="#i-laptop"/></svg></div><div><h3>Netquor Fleet</h3><small>Apple devices · 14 enrolled</small></div></div>
+     <svg class="spark" viewBox="0 0 200 34" preserveAspectRatio="none"><path class="f" d="M0 34L0 18 40 18 80 14 120 14 160 8 200 8 200 34z"/><path d="M0 18L40 18 80 14 120 14 160 8 200 8"/></svg>
+     <div class="meta"><span>12 up to date</span><span style="color:var(--warn)">2 need updates</span></div>
+     <div class="foot"><span class="pill warn"><i></i>2 to review</span><a class="btn" href="#">Open</a></div></div>
+  </div>
+  <div class="sec"><h2>What's happening</h2><a href="#">All activity</a></div>
+  <div class="cols">
+   <div class="card feed">
+    <div><span class="dot w"></span><span><b style="font-weight:500">Two Macs are behind on macOS updates</b><br><small style="color:var(--ink3)">Front desk iMac, Exam room 2</small></span><time>Today</time></div>
+    <div><span class="dot"></span><span>Sam replied on case <span class="mono">#2291</span>, "Backup router swap"</span><time>2h ago</time></div>
+    <div><span class="dot g"></span><span>Invoice <span class="mono">INV-1042</span> paid, thank you</span><time>Dec 1</time></div>
+    <div><span class="dot g"></span><span>Phone answered 6 calls after hours and sent you the summaries</span><time>Yesterday</time></div>
+   </div>
+   <div class="card">
+    <span class="lab">Your Netquor team</span>
+    <div style="display:flex;gap:14px;align-items:center;margin:14px 0"><div class="av" style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2f8fe0,#5eaaf0);display:grid;place-items:center;color:#06101a;font-weight:600">SK</div><div><b style="font-weight:500">Sam Karlsen</b><br><small style="color:var(--ink3)">Your engineer · Fargo</small></div></div>
+    <div style="display:flex;gap:8px"><a class="btn p" href="#">Message Sam</a><a class="btn" href="#">Book a call</a></div>
+   </div>
+  </div>
+  <div class="sec"><h2>Add to your account</h2><a href="#">See pricing</a></div>
+  <div class="add">
+   <div class="addc"><img class="photo" src="../brand/hero/door.jpg" alt=""><div><b>Digital Access</b><span>Doors and buildings, keep your hardware</span></div></div>
+   <div class="addc"><img class="photo" src="../brand/hero/vpn.jpg" alt=""><div><b>Netquor VPN</b><span>Private tunnels for people and sites</span></div></div>
+   <div class="addc"><img class="photo" src="../brand/hero/smart-home.jpg" alt=""><div><b>Hosted Home Assistant</b><span>Smart home, managed for you</span></div></div>
+  </div>
+ </main>
+</div>
+
+<!-- ============ B: stage ============ -->
+<div class="view" id="b">
+ <div class="nav"><div class="brand"><img src="../brand/nq-emblem.svg" alt="">Netquor</div><a class="on" href="#">Dashboard</a><a href="#">Services</a><a href="#">Billing</a><a href="#">Support</a><a href="#">Team</a>
+  <div class="r"><span class="mono" style="color:var(--ink3);font-size:13px">NQ-48217-0093</span><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#2f8fe0,#5eaaf0);display:grid;place-items:center;color:#06101a;font-weight:600;font-size:13px">AL</div></div></div>
+ <div class="hero">
+  <div class="orb"><img src="../brand/nq-emblem.svg" alt=""></div>
+  <div><span class="lab">Acme Dental · Owner</span>
+   <h1 style="margin-top:12px">Your whole setup, <em>running</em> and in one place.</h1>
+   <p>Five services up, one case waiting on you, and your next invoice isn't due until Dec 18.</p>
+   <div class="acts"><a class="btn p" href="#">Reply to Sam</a><a class="btn" href="#">Pay invoice early</a><a class="btn" href="#">Add a service</a></div></div>
+  <div class="glance">
+   <div class="card"><div><small>Network</small><b>99.99% uptime</b></div><span class="pill ok"><i></i>Healthy</span></div>
+   <div class="card"><div><small>Calls this week</small><b>38 answered, 3 follow-ups</b></div><span class="pill"><i></i>Phone</span></div>
+   <div class="card"><div><small>Devices</small><b>12 of 14 up to date</b></div><span class="pill warn"><i></i>2 to review</span></div>
+  </div>
+ </div>
+ <div class="stage">
+  <div class="ttl"><h2>Your products</h2><a href="#">Manage all</a></div>
+  <div class="row">
+   <div class="pc"><img class="photo" src="../brand/hero/rack.jpg" alt=""><div class="tag"><span class="pill ok"><i></i>Healthy</span><span class="lab">3 sites</span></div><div class="in"><h3>Netquor SDN</h3><p>Ubiquiti and VyOS network, watched around the clock.</p><div class="stat"><span><b>99.99%</b>uptime</span><span><b>412 Mbps</b>peak</span><span><b>0</b>alerts</span></div><a class="btn p" href="#">Open dashboard</a></div></div>
+   <div class="pc"><img class="photo" src="../brand/hero/phone.jpg" alt=""><div class="tag"><span class="pill ok"><i></i>Answering</span><span class="lab">2 numbers</span></div><div class="in"><h3>Netquor Phone</h3><p>Calls answered like a receptionist, summaries sent to you.</p><div class="stat"><span><b>38</b>calls</span><span><b>3</b>follow-ups</span><span><b>94%</b>answered</span></div><a class="btn p" href="#">Open Phone</a></div></div>
+   <div class="pc"><img class="photo" src="../brand/hero/devices.jpg" alt=""><div class="tag"><span class="pill warn"><i></i>2 to review</span><span class="lab">14 devices</span></div><div class="in"><h3>Netquor Fleet</h3><p>Macs, iPhones and iPads patched and enrolled.</p><div class="stat"><span><b>12</b>current</span><span><b>2</b>behind</span><span><b>0</b>offline</span></div><a class="btn p" href="#">Open Fleet</a></div></div>
+  </div>
+  <div class="ttl"><h2>Everything else</h2></div>
+  <div class="mini">
+   <div class="card"><div class="ico"><svg><use href="#i-card"/></svg></div><div><b>Billing</b><small>$412.00 due Dec 18</small></div></div>
+   <div class="card"><div class="ico"><svg><use href="#i-chat"/></svg></div><div><b>Support</b><small>1 open case</small></div></div>
+   <div class="card"><div class="ico"><svg><use href="#i-people"/></svg></div><div><b>Team</b><small>6 members</small></div></div>
+   <div class="card"><div class="ico"><svg><use href="#i-shield"/></svg></div><div><b>Security</b><small>Passkey on, 2 sign-ins</small></div></div>
+  </div>
+ </div>
+</div>
+
+<!-- ============ C: today feed ============ -->
+<div class="view" id="c">
+ <div class="wrap">
+  <div class="bar"><div class="brand"><img src="../brand/nq-emblem.svg" alt="">Netquor</div><nav><a href="#">Services</a><a href="#">Billing</a><a href="#">Support</a><a href="#">Team</a><a href="#">Ava ▾</a></nav></div>
+  <span class="lab">Acme Dental · <span class="mono">NQ-48217-0093</span></span>
+  <h1 style="margin-top:10px">Good morning, Ava.</h1>
+  <p class="sub">Two things need you today. Everything else is handled.</p>
+  <div class="need">
+   <div class="nd w"><span class="pill warn"><i></i>Waiting on you</span><div><b>Sam replied on "Backup router swap"</b><small>Needs a yes on Thursday 9am to go ahead.</small></div><a class="btn p" href="#">Reply</a></div>
+   <div class="nd"><span class="pill"><i></i>Updates</span><div><b>2 Macs are behind on updates</b><small>Front desk iMac, Exam room 2. Fleet can restart them tonight.</small></div><a class="btn" href="#">Schedule</a></div>
+   <div class="nd g"><span class="pill ok"><i></i>Done</span><div><b>Invoice INV-1042 paid</b><small>Thank you. Your next invoice is $412.00 on Dec 18.</small></div><a class="btn" href="#">Receipt</a></div>
+  </div>
+  <div class="lab lab2">Your products</div>
+  <div class="list">
+   <div class="li"><div class="ico"><svg><use href="#i-net"/></svg></div><div><b>Netquor SDN</b><small>Managed network, 3 sites</small></div><span>99.99% uptime</span><span class="pill ok"><i></i>Healthy</span><a class="btn" href="#">Open</a></div>
+   <div class="li"><div class="ico"><svg><use href="#i-phone"/></svg></div><div><b>Netquor Phone</b><small>2 numbers, early access</small></div><span>38 calls this week</span><span class="pill ok"><i></i>Answering</span><a class="btn" href="#">Open</a></div>
+   <div class="li"><div class="ico"><svg><use href="#i-laptop"/></svg></div><div><b>Netquor Fleet</b><small>14 Apple devices</small></div><span>12 up to date</span><span class="pill warn"><i></i>2 to review</span><a class="btn" href="#">Open</a></div>
+   <div class="li"><div class="ico"><svg><use href="#i-shield"/></svg></div><div><b>Netquor VPN</b><small>Lite, 5 people</small></div><span>5 connected</span><span class="pill ok"><i></i>Healthy</span><a class="btn" href="#">Open</a></div>
+  </div>
+  <div class="lab lab2">Billing and your team</div>
+  <div class="bill">
+   <div class="card"><span class="lab">Next invoice</span><div class="big">$412.00</div><small style="color:var(--ink3)">Due Dec 18 · Visa ending 4242 · Month to month</small><div style="margin-top:14px;display:flex;gap:8px"><a class="btn p" href="#">Pay now</a><a class="btn" href="#">Statements</a></div></div>
+   <div class="card rep"><div class="ph"><img class="photo" src="../brand/hero/team.jpg" alt="" style="object-position:30% 30%"></div><div><b style="font-weight:500;font-size:17px">Sam Karlsen</b><br><small style="color:var(--ink3)">Your engineer, Fargo</small><div style="margin-top:12px;display:flex;gap:8px"><a class="btn" href="#">Message</a><a class="btn" href="#">Book a call</a></div></div></div>
+  </div>
+  <div class="lab lab2">Add to your account</div>
+  <div class="more"><a href="#">Digital Access</a><a href="#">Hosted Home Assistant</a><a href="#">Network Solutions</a><a href="#">Device Management</a><a href="#">Referrals, earn $25</a></div>
+ </div>
+</div>
+</body></html>

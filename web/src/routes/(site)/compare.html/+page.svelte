@@ -29,6 +29,8 @@
         <nav class="nq-check-tabs" aria-label="Categories">{#each TABS as t (t.href)}<a href={t.href}>{t.label}</a>{/each}</nav>
     </div>
 </header>
+
+<div class="nq-bannerwrap" aria-hidden="true"><img class="nq-banner" src="/brand/hero/compare.jpg" alt="" loading="lazy" decoding="async"></div>
 <section class="nq-section" style="padding-top: 24px;">
     <div class="container" style="max-width: 1000px;">
         <div class="nq-section-head">

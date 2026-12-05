@@ -35,6 +35,7 @@ export const roles: readonly Role[] = [
 export const partnersPage = (prices: Prices): ProgramPageData => ({
     meta: partnersMeta,
     hero: {
+        image: "partners",
         eyebrow: "Work with Netquor",
         title: "Refer or resell our services, or join the team that builds them",
         lead: "Netquor is a small company in Fargo, North Dakota. We are looking for local advisors, IT shops and freelancers who know businesses that need our services, and for people with networking, coding or sharp-eyed detail skills who want to help build and support them.",

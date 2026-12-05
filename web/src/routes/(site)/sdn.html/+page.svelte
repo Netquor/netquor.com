@@ -33,6 +33,8 @@
     </div>
 </header>
 
+<div class="nq-bannerwrap" aria-hidden="true"><img class="nq-banner" src="/brand/hero/datacenter.jpg" alt="" loading="lazy" decoding="async"></div>
+
 <main>
     <section class="py-5" id="features">
         <div class="container">

@@ -28,6 +28,9 @@
     </div>
 </header>
 
+<div class="nq-bannerwrap" aria-hidden="true"><img class="nq-banner" src="/brand/hero/central-team.jpg" alt="" loading="lazy" decoding="async"></div>
+
+
 <style>
     /* The change-preview figure belongs to this component only (class names no other page uses), so its rules are scoped here. */
     .nq-diff { margin: 0; max-width: 520px; margin-inline: auto; background: var(--nq-s1); border: 1px solid var(--nq-line-2); border-radius: 20px; overflow: hidden; }

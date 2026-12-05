@@ -26,6 +26,7 @@ export const localFaq: readonly FaqItem[] = [
 export const localPage = (): ProgramPageData => ({
     meta: localMeta,
     hero: {
+        image: "fargo",
         eyebrow: "Fargo-Moorhead and the Midwest",
         title: "Business networking and IT, from Fargo",
         lead: "Netquor Technologies is a Fargo, North Dakota company. We design the network behind your internet connection, manage your Apple devices and connect your offices and remote staff, in Fargo, West Fargo, Moorhead and across the Midwest.",

@@ -4,6 +4,7 @@
 </script>
 
 <section class="nq-feature" id="phone">
+    <img class="nq-phone-bg" src="/brand/hero/phone-shop.jpg" alt="" loading="lazy" decoding="async">
     <div class="container">
         <div class="row align-items-center g-5">
             <div class="col-lg-6">

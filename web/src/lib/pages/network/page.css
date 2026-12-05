@@ -39,6 +39,34 @@
     #seg-bill button:last-child { font-size: .8rem; white-space: normal; line-height: 1.15; }
 }
 @media (prefers-reduced-motion: reduce) { .blk.drop { animation: none; } }
+/* IP administration: the rate card, the calculator and the commission quote. */
+.ipadmin-card { background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; padding: 1.5rem; }
+.ipadmin-table { --bs-table-color: #cbd5e1; --bs-table-bg: transparent; --bs-table-border-color: rgba(255, 255, 255, 0.08); --bs-table-hover-bg: rgba(47, 143, 224, 0.08); }
+.ipadmin-table th, .ipadmin-table td { padding: .5rem .45rem; vertical-align: top; }
+.ipadmin-table thead th { color: #8794a7; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.ipadmin-table tbody th { color: #e2e8f0; }
+.ipadmin-card .form-control, .ipadmin-card .input-group-text { background: rgba(2, 6, 23, .6); border-color: rgba(255, 255, 255, .14); color: #f8fafc; }
+.ipadmin-card .form-control:focus { background: rgba(2, 6, 23, .8); color: #f8fafc; border-color: var(--cyber-blue); box-shadow: 0 0 0 .2rem rgba(94, 170, 240, .18); }
+.ipadmin-card .form-check-input { background-color: rgba(2, 6, 23, .6); border-color: rgba(255, 255, 255, .25); }
+.ipadmin-card .form-check-input:checked { background-color: var(--cyber-blue); border-color: var(--cyber-blue); }
+.ipadmin .seg button { padding: 6px 14px; font-size: .85rem; }
+@media (max-width: 575.98px) { .ipadmin-card { padding: 1.1rem; border-radius: 20px; } }
 footer { border-top: 1px solid rgba(255, 255, 255, 0.05); padding: 50px 0; }
 .accordion { --bs-accordion-bg: transparent; --bs-accordion-border-color: rgba(255, 255, 255, 0.08); }
 .accordion-button:not(.collapsed) { background: rgba(47, 143, 224, 0.07); color: #f8fafc; box-shadow: none; }
+
+/* Location cards: a flag, the airport code, and the state or region with its short code. */
+.nq-pop { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.nq-flag svg { display: block; width: 34px; height: auto; margin-bottom: 6px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
+.nq-pop-code { font-family: var(--nq-mono, ui-monospace, monospace); font-size: .8125rem; letter-spacing: .08em; color: var(--nq-ink-3, #8794a7); }
+.nq-pop-region { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--nq-ink-2, #9fb0c4); }
+.nq-pop-region b { padding: 1px 7px; border-radius: 999px; background: rgba(94, 170, 240, .14); color: #8ec4f5; font-weight: 600; letter-spacing: .04em; }
+.nq-outline { width: 58px; height: 58px; margin-bottom: 4px; overflow: visible; }
+.nq-outline path { fill: rgba(94, 170, 240, .12); stroke: #5eaaf0; stroke-width: 1.2; stroke-linejoin: round; transition: fill .3s, stroke .3s; }
+.nq-pop:hover .nq-outline path { fill: rgba(94, 170, 240, .26); stroke: #8ec4f5; }
+.nq-outline circle { fill: #cfe3f8; }
+.nq-outline .halo { fill: rgba(142, 196, 245, .35); }
+@media (prefers-reduced-motion: no-preference) { .nq-outline .halo { transform-box: fill-box; transform-origin: center; animation: nq-pulse 2.6s ease-out infinite; } }
+.nq-flag-sm svg { width: 20px; margin: 0; border-radius: 2px; }
+.nq-flag-sm { display: inline-flex; }
+@keyframes nq-pulse { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }

@@ -10,6 +10,7 @@ export const referralsMeta = {
 export const referralsPage = (): ProgramPageData => ({
     meta: referralsMeta,
     hero: {
+        image: "referrals",
         eyebrow: "Referrals",
         title: "Refer a business, you both get a credit",
         lead: "When a business you refer becomes a paying Netquor customer, you each get a $25 account credit. It works on any Netquor product, and it is the same program everywhere.",

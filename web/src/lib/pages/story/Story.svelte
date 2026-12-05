@@ -11,6 +11,8 @@
     </div>
 </header>
 
+<div class="nq-bannerwrap" aria-hidden="true"><img class="nq-banner" src="/brand/hero/story.jpg" alt="" loading="lazy" decoding="async"></div>
+
 <section class="nq-section" style="padding-top: 24px;">
     <div class="container" style="max-width: 820px;">
         <ol class="story-timeline" aria-label="Timeline of how Netquor started">
