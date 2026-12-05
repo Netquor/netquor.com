@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://netquor.com/sitemap.xml
