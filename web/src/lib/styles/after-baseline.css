@@ -29,3 +29,5 @@ body .hero-section.nq-hero-home .btn { border-radius: 999px !important; }
 .nq-bannerwrap { position: relative; height: 0; z-index: 0; pointer-events: none; }
 .nq-banner { position: absolute; left: 0; bottom: 0; display: block; width: 100%; height: clamp(380px, 56vh, 560px); object-fit: cover; opacity: .32; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 38%, #000 52%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 38%, #000 52%, transparent 100%); }
 header:has(+ .nq-bannerwrap) { position: relative; z-index: 1; }
+/* Products menu: the panel floats 8px below the bar, so the pointer left .nq-dd on its way down and the menu closed. This invisible strip (part of the menu, so still inside .nq-dd) bridges the gap on desktop. */
+@media (min-width: 992px) { .nq-mega::before { content: ""; position: absolute; left: 0; right: 0; top: -24px; height: 24px; } }
