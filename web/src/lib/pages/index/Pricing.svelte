@@ -7,7 +7,7 @@
     <div class="container">
         <div class="nq-section-head">
             <p class="nq-eyebrow">Pricing</p>
-            <h2>What it costs, before you ask</h2>
+            <h2>What it costs, <span class="nq-mark">before you ask</span></h2>
             <p class="text-muted">List prices in US dollars. Each product page has the full plan details.</p>
         </div>
             <div class="nq-prices" role="table" aria-label="Netquor product prices">

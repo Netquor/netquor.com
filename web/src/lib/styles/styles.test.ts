@@ -76,12 +76,12 @@ describe("nav.css and Fleet's stylesheet are the legacy files, moved", () => {
 
 describe("entry stylesheets", () => {
     test("the (site) entry is Bootstrap, Bootstrap Icons, nav.css, then the site system, then the rules added after the baseline, with fonts first", () => {
-        expect(cssImports(style("entry-site.css"))).toEqual(["./fonts.css", "bootstrap/dist/css/bootstrap.min.css", "bootstrap-icons/font/bootstrap-icons.min.css", "./nav.css", "./site.css", "./after-baseline.css"]);
+        expect(cssImports(style("entry-site.css"))).toEqual(["./fonts.css", "./vendor/bootstrap-subset.css", "./vendor/bootstrap-icons-subset.css", "./nav.css", "./site.css", "./after-baseline.css"]);
     });
     test("the (fleet) entry is the Geist fonts, Fleet's stylesheet, nav.css, Bootstrap Icons, Plex; no Bootstrap and no site system", () => {
         const i = cssImports(style("entry-fleet.css"));
-        expect(i).toEqual(["./fonts-fleet.css", "./fleet/index.css", "./nav.css", "bootstrap-icons/font/bootstrap-icons.min.css", "./fonts.css"]);
-        expect(i.some((x) => /bootstrap\/dist|site\.css/.test(x))).toBe(false);
+        expect(i).toEqual(["./fonts-fleet.css", "./fleet/index.css", "./nav.css", "./vendor/bootstrap-icons-subset.css", "./fonts.css"]);
+        expect(i.some((x) => /vendor\/bootstrap-subset|site\.css/.test(x))).toBe(false);
     });
     test("every @import resolves to a file (ours or in node_modules) and every stylesheet here is reachable from an entry", () => {
         const seen = new Set<string>();
@@ -101,7 +101,7 @@ describe("entry stylesheets", () => {
         const shell = read(join(WEB, "src/app.html"));
         expect(shell).toContain('<html lang="en-US" data-bs-theme="dark">');
         expect(shell).toContain('classList.add("nq-js")');
-        const bs = read(join(WEB, "node_modules/bootstrap/dist/css/bootstrap.min.css"));
+        const bs = read(join(STYLES, "vendor/bootstrap-subset.css"));
         expect(bs).toContain("Bootstrap  v5.3.3");
         expect(bs).toContain('[data-bs-theme=dark]');
     });
@@ -181,8 +181,9 @@ describe("no runtime dependency on a CDN or a font service", () => {
     });
     test("bundled style packages are pinned to an exact version", () => {
         const pkg = JSON.parse(read(join(WEB, "package.json"))) as { devDependencies: Record<string, string> };
-        expect(pkg.devDependencies.bootstrap).toBe("5.3.3");
-        expect(pkg.devDependencies["bootstrap-icons"]).toBe("1.11.3");
+        // Bootstrap and Bootstrap Icons are vendored, trimmed, in src/lib/styles/vendor (see its README), not packages.
+        expect(pkg.devDependencies.bootstrap).toBeUndefined();
+        expect(pkg.devDependencies["bootstrap-icons"]).toBeUndefined();
         for (const p of ["@fontsource/ibm-plex-sans", "@fontsource/ibm-plex-mono", "@fontsource/geist", "@fontsource/geist-mono"]) expect(pkg.devDependencies[p]).toMatch(/^\d+\.\d+\.\d+$/);
     });
 });

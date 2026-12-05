@@ -7,7 +7,7 @@
     <div class="container">
         <div class="nq-section-head">
             <p class="nq-eyebrow">Proprietary software</p>
-            <h2>The Netquor app ecosystem</h2>
+            <h2>The Netquor <span class="nq-mark">app ecosystem</span></h2>
             <p class="text-muted">Software we build and run ourselves. Manage your Netquor subscriptions at <a href="https://account.netquor.com/">account.netquor.com</a>.</p>
         </div>
             {#each APP_GROUPS as g (g.title)}

@@ -8,7 +8,6 @@
     import Apps from "#lib/pages/index/Apps.svelte";
     import Bundles from "#lib/pages/index/Bundles.svelte";
     import Calculators from "#lib/pages/index/Calculators.svelte";
-    import Compare from "#lib/pages/index/Compare.svelte";
     import Contact from "#lib/pages/index/Contact.svelte";
     import { JSON_LD, PRICE_MAP, SEO } from "#lib/pages/index/data.ts";
     import Facts from "#lib/pages/index/Facts.svelte";
@@ -21,6 +20,9 @@
     import Readiness from "#lib/pages/index/Readiness.svelte";
     import Services from "#lib/pages/index/Services.svelte";
     import Who from "#lib/pages/index/Who.svelte";
+    import Rows from "#lib/pages/index/Rows.svelte";
+    import Statement from "#lib/pages/index/Statement.svelte";
+    import BackToTop from "#lib/pages/index/BackToTop.svelte";
     import type { PageData } from "./$types";
 
     let { data }: { data: PageData } = $props();
@@ -49,7 +51,9 @@
 <Fx />
 <Hero />
 <Facts />
+<Statement />
 <Who />
+<Rows />
 <div class="nq-rule" role="presentation"></div>
 
 <Apps />
@@ -77,9 +81,6 @@
 <Bundles />
 <div class="nq-rule" role="presentation"></div>
 
-<Compare />
-<div class="nq-rule" role="presentation"></div>
-
 <Local />
 <div class="nq-rule" role="presentation"></div>
 
@@ -87,3 +88,4 @@
 <div class="nq-rule" role="presentation"></div>
 
 <Contact />
+<BackToTop />

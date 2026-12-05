@@ -11,7 +11,7 @@
         <div class="nq-bundle">
             <div>
                 <p class="nq-eyebrow">Bundles</p>
-                <h2 class="mb-3">Use more than one product, pay less</h2>
+                <h2 class="mb-3">Use more than one product, <span class="nq-mark">pay less</span></h2>
                 <p class="text-muted mb-3">Use two Netquor products together and take 10% off their plan fees. Use three and take 15%. It covers Netquor Fleet, Netquor VPN and, when it starts billing, Netquor Phone. Netquor SDN bundles are quoted per site.</p>
                 <p class="text-muted mb-4">The products fit together: Netquor VPN is WireGuard, and Fleet can push a WireGuard tunnel configuration to the Macs, iPhones and iPads you choose. Manage your Netquor subscriptions at <a href="https://account.netquor.com/">account.netquor.com</a>.</p>
                 <ul class="nq-bundle-rules">

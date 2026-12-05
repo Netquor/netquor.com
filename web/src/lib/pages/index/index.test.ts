@@ -147,7 +147,7 @@ describe("the page", () => {
         // the price cache wins over the text the legacy page had (Network Solutions at $7.99, the student half at $4)
         expect(body).toContain('data-price="network.from.month" data-fmt="usd0">$7.99<');
         expect(body).toContain("for about $4 a month");
-        expect(body).toContain("from <span data-price=\"vpn.from.month\"");
+        expect(body).toContain("data-price=\"vpn.from.month\"");
         // a token inside <i> keeps its tags balanced (the price once rendered twice, large)
         expect(body).toMatch(/<i>paid from <span data-price="digitalaccess\.plus\.month" data-fmt="usd0">[^<]*<\/span>\/mo<\/i>/);
         expect(head).toContain('rel="canonical" href="https://www.netquor.com/"');
@@ -161,7 +161,7 @@ describe("the page", () => {
         try {
             const r = await fetch(`${s.base}/`);
             expect(r.status).toBe(200);
-            expect(await r.text()).toContain("Managed networks, devices and access for small business");
+            expect((await r.text()).replace(/<span class="nq-mark">([^<]*)<\/span>/g, "$1")).toContain("Say hello to a small team.");
             const old = await fetch(`${s.base}/index.html`, { redirect: "manual" });
             expect(old.status).toBe(301);
         } finally { s.stop(); }

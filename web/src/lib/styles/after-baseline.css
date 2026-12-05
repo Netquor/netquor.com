@@ -4,3 +4,25 @@
 .nq-footer-grid nav.nq-2col { display: block; columns: 2; column-gap: 32px; }
 .nq-footer-grid nav.nq-2col h2 { column-span: all; margin-bottom: 14px; }
 .nq-footer-grid nav.nq-2col a { display: block; break-inside: avoid; margin-bottom: 10px; }
+
+/* 2026-11-27, design-taste pass: (1) sections sit at rest, nothing fades or rises on scroll; (2) the hero fills the first screen alone, the facts bar starts on screen two; (3) the bundle note reads at 14px in the secondary ink; (4) chips and link buttons are 44px tall on phones. */
+.nq-reveal-on .nq-r { opacity: 1; transform: none; transition: none; }
+body .hero-section.nq-hero-home { min-height: 100svh; display: flex; align-items: center; }
+body .hero-section.nq-hero-home > .container { width: 100%; }
+.nq-bundle-fine { font-size: .875rem; color: var(--nq-ink-2); }
+@media (max-width: 767.98px) { .nq-chips2 a { display: inline-flex; align-items: center; min-height: 44px; } .nq-linkbtn { min-height: 44px; } }
+
+/* 2026-11-28, design-taste pass, Buzz-style touches: a marker highlight on the key words of the home headline, pill buttons in the home hero, and a visible keyboard focus ring everywhere. */
+.nq-mark { background: linear-gradient(transparent 12%, rgba(47, 143, 224, .30) 12%, rgba(47, 143, 224, .30) 92%, transparent 92%); padding: 0 .12em; margin: 0 -.12em; border-radius: .14em; color: var(--nq-ink); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+body .nq-hero-home .btn { border-radius: 999px; padding: .75rem 1.5rem; min-height: 48px; display: inline-flex; align-items: center; transition: transform .18s var(--nq-ease), box-shadow .18s var(--nq-ease); }
+body .nq-hero-home .btn:hover { transform: translateY(-2px); }
+body .nq-hero-home .btn:active { transform: translateY(0) scale(.98); }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--nq-accent-t); outline-offset: 3px; border-radius: 4px; }
+.nq-map a:focus-visible text { text-decoration: underline; text-underline-offset: 4px; }
+.nq-map a:focus-visible { outline: 2px solid var(--nq-accent-t); outline-offset: 6px; }
+.nq-app-links a { display: inline-flex; align-items: center; min-height: 44px; }
+body .hero-section.nq-hero-home .btn { border-radius: 999px !important; }
+.nq-who-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 12px; background: var(--nq-accent-s); color: var(--nq-accent-t); font-size: 1.25rem; transition: transform .18s var(--nq-ease); }
+.nq-who:hover .nq-who-icon { transform: translateY(-2px); }
+.nq-bigwords a:focus-visible { color: var(--nq-ink); -webkit-text-stroke-color: var(--nq-ink); transform: translateY(-3px); }
+.nq-word { font-weight: 600; font-size: 18px; letter-spacing: -.04em; line-height: 1; }

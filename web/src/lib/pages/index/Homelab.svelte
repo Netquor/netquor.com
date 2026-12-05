@@ -15,7 +15,26 @@
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
                 <p class="nq-eyebrow">For homelabbers</p>
-                <h2 class="hello mb-4">Real IPs for your homelab</h2>
+                <svg class="nq-ipart" viewBox="0 0 240 96" aria-hidden="true" focusable="false">
+                    <g class="rack">
+                        <rect x="6" y="6" width="58" height="84" rx="6"/>
+                        <rect x="14" y="16" width="42" height="16" rx="3"/><circle class="led l1" cx="22" cy="24" r="2.200"/><path d="M32 24h18"/>
+                        <rect x="14" y="38" width="42" height="16" rx="3"/><circle class="led l2" cx="22" cy="46" r="2.200"/><path d="M32 46h18"/>
+                        <rect x="14" y="60" width="42" height="16" rx="3"/><circle class="led l3" cx="22" cy="68" r="2.200"/><path d="M32 68h18"/>
+                    </g>
+                    <path class="tunnel" d="M68 48h92"/>
+                    <circle class="packet p1" cx="68" cy="48" r="3"/>
+                    <circle class="packet p2" cx="68" cy="48" r="3"/>
+                    <g class="globe">
+                        <circle class="ping" cx="198" cy="48" r="30"/>
+                        <circle cx="198" cy="48" r="30"/>
+                        <ellipse cx="198" cy="48" rx="12" ry="30"/>
+                        <path d="M168 48h60M174 32h48M174 64h48"/>
+                    </g>
+                    <g class="tag"><rect x="92" y="2" width="76" height="20" rx="10"/><text x="130" y="16" text-anchor="middle">203.0.113.42</text></g>
+                </svg>
+
+                <h2 class="hello mb-4"><span class="nq-mark">Real IPs</span> for your homelab</h2>
                 <p class="lead text-muted mb-4">Your rack deserves real IPs. Bring up a WireGuard tunnel and get a static, routable IPv4 address and an IPv6 /56 from our own network, AS403008. Host your stuff without port-forwarding through a CGNAT or a rotating residential address.</p>
                 <div class="d-flex flex-wrap gap-2 mb-4">
                     <span class="chip"><i class="bi bi-globe2"></i> Static IPv4</span>

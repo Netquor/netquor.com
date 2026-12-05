@@ -41,7 +41,7 @@
 
 <nav class={["nq-nav", isStatic && "nq-static"]} aria-label="Main" use:navMenu>
     <div class="nq-in">
-        <a class="nq-brand" href="/"><img src="/brand/nq-emblem.svg" alt="" width="36" height="36"><span class="nq-sr">Netquor Technologies, home</span></a>
+        <a class="nq-brand" href="/"><img src="/brand/nq-emblem.svg" alt="" width="36" height="36"><span class="nq-word" aria-hidden="true">Netquor</span><span class="nq-sr">Netquor Technologies, home</span></a>
         <button class="nq-burger" type="button" aria-expanded="false" aria-controls="nq-menu" aria-label="Menu"><span></span><span></span><span></span></button>
         <div class="nq-menu" id="nq-menu">
             <ul class="nq-links">

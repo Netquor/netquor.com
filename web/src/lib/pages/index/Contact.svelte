@@ -8,7 +8,7 @@
             <div class="nq-start-main">
                 <div>
                     <p class="nq-eyebrow">Start here</p>
-                    <h2>Tell us what you run</h2>
+                    <h2>Tell us <span class="nq-mark">what you run</span></h2>
                     <p class="text-muted mb-0">A network to fix, devices to manage, calls going unanswered, a lab that needs real IP addresses, or a new build. Write or call and we reply with a plan and a price in writing.</p>
                 </div>
                 <div class="nq-contact">

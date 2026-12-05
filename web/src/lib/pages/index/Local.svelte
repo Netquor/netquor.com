@@ -1,5 +1,4 @@
 <script lang="ts">
-    import Price from "#lib/components/Price.svelte";
     import HalfPrice from "./HalfPrice.svelte";
 </script>
 
@@ -26,15 +25,20 @@
         <h2 class="fw-black mb-3">Technology partner for Fargo-Moorhead and the Midwest</h2>
         <p class="text-muted">Netquor Technologies is a Fargo, North Dakota company. We design and run business networks on <strong>Ubiquiti UniFi</strong> and <strong>VyOS</strong>, host and virtualize servers, connect sites with <strong>WireGuard</strong> VPN and software-defined networking, and manage Mac, iPhone and iPad fleets with <strong>Netquor Fleet MDM</strong>. We work with small businesses, property managers, schools and offices in Fargo, West Fargo, Moorhead, across North Dakota, Minnesota and South Dakota, and remotely anywhere in the Midwest.</p>
         <p class="small"><a href="/fargo-moorhead.html">Fargo-Moorhead: what we do here, and who sells business internet in the area</a></p>
-        <div class="row g-3 mt-2">
-            <div class="col-md-6"><a class="text-decoration-none" href="/sdn.html"><div class="service-card p-4"><h3 class="h5 fw-bold text-info">Netquor SDN</h3><p class="text-muted small mb-0">Managed networking, Ubiquiti and VyOS automation, cloud and converged infrastructure, hosting and virtualization services.</p></div></a></div>
-            <div class="col-md-6"><a class="text-decoration-none" href="/network.html"><div class="service-card p-4"><h3 class="h5 fw-bold text-info">Network Solutions</h3><p class="text-muted small mb-0">AS403008: routable IPs and anycast for distributed applications, routed over WireGuard from Chicago, Dallas, New York, Kansas City, Los Angeles, London and Tokyo.</p></div></a></div>
-            <div class="col-md-6"><a class="text-decoration-none" href="/vpn.html"><div class="service-card p-4"><div class="d-flex justify-content-between align-items-start"><h3 class="h5 fw-bold text-info">Netquor VPN</h3><span class="badge rounded-pill bg-info bg-opacity-10 text-info border border-info border-opacity-25">from <Price key="vpn.from.month" />/mo</span></div><p class="text-muted small mb-2">Stop subscribing to commercial, over-subscribed VPNs. Trust local: WireGuard routed through our own network, from 25/25 Mbps up to 1 Gbps and 10 devices, with capacity checked daily and fast, friendly local support.</p><p class="small text-info mb-0"><Price key="vpn.lite.month" /> &middot; <Price key="vpn.plus.month" /> &middot; <Price key="vpn.fast.month" /> &middot; <Price key="vpn.gigabit.month" /> &nbsp;<i class="bi bi-arrow-right"></i></p></div></a></div>
-            <div class="col-md-6"><a class="text-decoration-none" href="/digitalaccess.html"><div class="service-card p-4"><div class="d-flex justify-content-between align-items-start"><h3 class="h5 fw-bold text-info">Digital Access</h3><span class="badge rounded-pill bg-info bg-opacity-10 text-info border border-info border-opacity-25">free to start</span></div><p class="text-muted small mb-2">Modern access control without replacing your hardware: AI visitor automation and tenant self-service for property managers.</p><p class="small text-info mb-0">Community free &middot; Plus <Price key="digitalaccess.plus.month" /> &middot; Pro <Price key="digitalaccess.pro.month" /> &middot; Scale <Price key="digitalaccess.scale.month" /> &nbsp;<i class="bi bi-arrow-right"></i></p></div></a></div>
-            <div class="col-md-6"><a class="text-decoration-none" href="https://www.allsourcehosting.com/" target="_blank" rel="noopener"><div class="service-card p-4"><div class="d-flex justify-content-between align-items-start"><h3 class="h5 mb-0"><span>All Source Hosting</span></h3><span class="badge rounded-pill bg-info bg-opacity-10 text-info border border-info border-opacity-25">marketplace</span></div><p class="text-muted small mb-2">A crowd-sourced hosting marketplace from Netquor: rent a VM from a certified Midwest homelab, or sell your own spare capacity.</p><p class="small text-info mb-0">Visit allsourcehosting.com &nbsp;<i class="bi bi-box-arrow-up-right"></i></p></div></a></div>
-            <div class="col-md-6"><a class="text-decoration-none" href="/homeassistant.html"><div class="service-card p-4"><div class="d-flex justify-content-between align-items-start"><h3 class="h5 fw-bold text-info">Hosted Home Assistant</h3><span class="badge rounded-pill bg-info bg-opacity-10 text-info border border-info border-opacity-25">from <Price key="homeassistant.from.month" />/mo</span></div><p class="text-muted small mb-2">Keep your integrations cloud-native. We run your assistant in the cloud for access anywhere, and rent you a small bridge that connects your home network.</p><p class="small text-info mb-0">Home &middot; Home Plus &middot; Home Pro &middot; Resilient &nbsp;<i class="bi bi-arrow-right"></i></p></div></a></div>
-            <div class="col-md-6"><a class="text-decoration-none" href="https://phone.netquor.com/"><div class="service-card p-4"><div class="d-flex justify-content-between align-items-start"><h3 class="h5 fw-bold text-info">Netquor Phone</h3><span class="badge">early access</span></div><p class="text-muted small mb-0">A virtual receptionist and business phone system: answers calls, takes messages and tells you what each caller needed. Early access, launch price from <Price key="phone.planned_launch.month" /> a month.</p></div></a></div>
-            <div class="col-md-6"><a class="text-decoration-none" href="/fleet.html"><div class="service-card p-4"><h3 class="h5 fw-bold text-info">Netquor Fleet MDM</h3><p class="text-muted small mb-0">Cheap, fully-featured Apple MDM with no minimum seats, self-service, hosted Santa endpoint security for Mac, and a free 30-day trial.</p></div></a></div>
+        <div class="nq-origin">
+            <img src="/brand/story/first-unifi-and-pis.webp" width="1200" height="900" loading="lazy" alt="A UniFi gateway and switch on a desk, patched with white cables, next to two stacked Raspberry Pis">
+            <img src="/brand/story/home-rack.webp" width="1000" height="1334" loading="lazy" alt="A wall-mounted rack with a UniFi switch, patch panel and gateway, a Plane Finder receiver and a UniFi network video recorder, lit pink">
+            <p>Netquor started on a desk with a UniFi switch and two Raspberry Pis, and grew into a rack and its own network. <a href="/story.html">Read how it started</a>.</p>
         </div>
+        <ul class="nq-local-links" aria-label="Products and services">
+            <li><a href="/sdn.html">Netquor SDN</a></li>
+            <li><a href="/network.html">Network Solutions</a></li>
+            <li><a href="/vpn.html">Netquor VPN</a></li>
+            <li><a href="/fleet.html">Netquor Fleet MDM</a></li>
+            <li><a href="https://phone.netquor.com/">Netquor Phone</a></li>
+            <li><a href="/homeassistant.html">Hosted Home Assistant</a></li>
+            <li><a href="/digitalaccess.html">Digital Access</a></li>
+            <li><a href="https://www.allsourcehosting.com/" target="_blank" rel="noopener">All Source Hosting</a></li>
+        </ul>
     </div>
 </section>

@@ -43,13 +43,13 @@ describe("every (site) page", () => {
             expect(strip(body).match(/data-bs-toggle="collapse"/g)).toHaveLength(n);
         }
     });
-    test("index has the progress bar, the hero background and the map", async () => {
+    test("index has the progress bar and the stage hero with its rotating product cards", async () => {
         const { body } = await renderSvelte("routes/(site)/+page.svelte", { data: data() }, data(), "http://localhost/");
         const b = strip(body);
         expect(b).toContain('class="nq-progress"');
-        expect(b).toContain('class="nq-bg"');
-        expect(b.indexOf('class="nq-bg"')).toBeGreaterThan(b.indexOf('class="hero-section"'));
-        expect(b).toContain('class="nq-map"');
+        expect(b).toContain("nq-stage");
+        expect((b.match(/class="nq-panel /g) ?? []).length).toBe(3);
+        expect(b).toContain("Pause product rotation");
     });
     test("the fx pages draw the progress bar", async () => {
         for (const p of ["compare.html", "readiness.html", "fargo-moorhead.html", "startups.html", "referrals.html", "partners.html"]) {
