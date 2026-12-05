@@ -6,6 +6,7 @@ export const smsPage: LegalPageData = {
     meta: { title: "Text messaging program terms" },
     cardClass: "terms-card",
     icon: "bi-chat-text",
+    image: "sms",
     logo: "/brand/nq-emblem.svg",
     subtitle: "Text Messaging (SMS) Program",
     updated: "Last Updated: November 11, 2026",

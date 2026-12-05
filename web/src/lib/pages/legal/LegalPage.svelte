@@ -5,7 +5,8 @@
     let { page }: { page: LegalPageData } = $props();
 </script>
 
-<div class="container py-5 my-lg-5">
+{#if page.image}<div class="nq-bannerwrap" aria-hidden="true" style="margin-top: 300px;"><img class="nq-banner" src="/brand/hero/{page.image}.jpg" alt="" loading="lazy" decoding="async"></div>{/if}
+<div class="container py-5 my-lg-5" style="position: relative; z-index: 1;">
     <div class="row justify-content-center">
         <div class="col-12 col-lg-10 col-xl-8">
             <div class={`card ${page.cardClass} shadow-lg`}>

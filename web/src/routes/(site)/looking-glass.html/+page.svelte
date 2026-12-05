@@ -31,6 +31,8 @@
     </div>
 </header>
 
+<div class="nq-bannerwrap" aria-hidden="true"><img class="nq-banner" src="/brand/hero/looking-glass.jpg" alt="" loading="lazy" decoding="async"></div>
+
 <section class="nq-section" style="padding-top: 8px;">
     <div class="container" style="max-width: 900px;">
         <netquor-looking-glass></netquor-looking-glass>

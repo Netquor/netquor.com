@@ -57,7 +57,14 @@ describe("vpn.html", () => {
 });
 
 describe("network.html", () => {
-    const NET = { "network.homelab.month": 649, "network.startup.month": 3999, "network.from.month": 649, "network.addon_ipv4.month": 400, "network.addon_location.month": 900, "network.addon_tunnel.month": 400, "network.addon_volume_tb.month": 200, "network.addon_anycast.month": 1200, "network.addon_ipv6_48.month": 300, "network.addon_byo_prefix.month": 1500, "network.addon_gateway.month": 1000 };
+    const NET = {
+        "network.homelab.month": 649, "network.startup.month": 3999, "network.from.month": 649, "network.addon_ipv4.month": 400, "network.addon_location.month": 900, "network.addon_tunnel.month": 400, "network.addon_volume_tb.month": 200, "network.addon_anycast.month": 1200, "network.addon_ipv6_48.month": 300, "network.addon_byo_prefix.month": 1500, "network.addon_gateway.month": 1000,
+        "network.ip_admin_asn.month": 5000, "network.ip_admin_prefix.month": 2000, "network.ip_admin_hour.hour": 12500, "network.ip_abuse_ticket.each": 1000,
+        "network.ip_ops_active.month": 9900, "network.ip_abuse_247.month": 4900, "network.ip_rndns_api.month": 1900, "network.ip_v6_48.month": 300, "network.ip_v4_addr.month": 350,
+        "network.ip_setup_v6.once": 9900, "network.ip_path_lease.once": 35000, "network.ip_path_broker_min.once": 75000, "network.ip_path_waitlist_upfront.once": 25000,
+        "network.ip_path_waitlist_success.once": 25000, "network.ip_path_asn.once": 45000, "network.ip_path_launch.once": 49900, "network.ip_bundle_lease.once": 84900,
+        "network.ip_bundle_own.once": 125000, "network.ip_emergency.once": 25000, "network.ip_bgp_audit.once": 35000, "network.ip_review.once": 14900,
+    };
     test("plan cards and the FAQ price follow the cache; Business stays the literal price", async () => {
         const { body } = await render("network.html", NET);
         expect(body).toContain('data-price="network.startup.month" data-fmt="usd0">$39.99</span>');
@@ -75,6 +82,16 @@ describe("network.html", () => {
     test("the no-script add-on sentence uses the cache", async () => {
         const { body } = await render("network.html", NET);
         expect(body).toContain('extra IPv4 <span data-price="network.addon_ipv4.month" data-fmt="usd0">$4</span>, location');
+    });
+    test("the IP administration calculator renders its rate card, paths and commission minimum", async () => {
+        const { body } = await render("network.html", NET);
+        expect(body).toContain('id="ip-admin"');
+        expect(body).toContain("Administration rate card");
+        expect(body).toContain("1 ASN × $50");
+        expect(body).toContain("$750 minimum");
+        expect(body).toContain("Own It");
+        expect(body).toContain("Saves $199 against the parts.");
+        expect(body).toContain("half the ASN fee ($25 a month) for the first 12 months");
     });
     test("Twitter text differs from the Open Graph text, as on the legacy page", async () => {
         const { head } = await render("network.html", NET);

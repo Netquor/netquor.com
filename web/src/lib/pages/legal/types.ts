@@ -13,6 +13,8 @@ export interface LegalPageData {
     icon: string;
     /** A logo image shown in place of the icon (a path under /brand). */
     logo?: string;
+    /** A photo from /brand/hero shown as a faded backdrop above the card. */
+    image?: string;
     subtitle: string;
     updated: string;
     /** Text of the highlight box above the first heading, or null. */

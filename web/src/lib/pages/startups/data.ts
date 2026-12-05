@@ -15,6 +15,7 @@ export const halfPrice = (priceCents: number): string => usd(priceCents / 2);
 export const startupsPage = (prices: Prices): ProgramPageData => ({
     meta: startupsMeta,
     hero: {
+        image: "startups",
         eyebrow: "Netquor for startups",
         title: "Half price Fleet for 12 months",
         lead: "New businesses under two years old with fewer than ten people pay half price for Netquor Fleet for their first 12 paid months, for up to 25 devices. There is no funding requirement, and service businesses are welcome.",

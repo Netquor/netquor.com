@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netquor Apps sign-in mock-ups</title>
+<!-- Mock-up only. Three directions for the Netquor Apps sign-in and landing pages, in the netquor.com stage style.
+     Open with ?c=a (split stage), ?c=b (orb, centered), ?c=c (landing) or ?c=d (an app's branded sign-in). -->
+<style>
+@font-face { font-family: Geist; font-weight: 400; src: url("../web/node_modules/@fontsource/geist/files/geist-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: Geist; font-weight: 500; src: url("../web/node_modules/@fontsource/geist/files/geist-latin-500-normal.woff2") format("woff2"); }
+:root { --bg: #12161c; --s1: #1b212b; --s2: #222a36; --line: rgba(234,241,248,.09); --line2: rgba(234,241,248,.16); --ink: #eaf1f8; --ink2: #a2aebf; --ink3: #8794a7; --accent: #2f8fe0; --accent-t: #5eaaf0; --ease: cubic-bezier(.2,.7,.2,1); --tint: 47,143,224; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 Geist, "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-t); text-decoration: none; }
+.view { display: none; position: relative; isolation: isolate; overflow: clip; min-height: 100vh; }
+body[data-c="a"] #a, body[data-c="b"] #b, body[data-c="c"] #c, body[data-c="d"] #d { display: grid; }
+
+/* shared stage pieces, copied in spirit from the home hero */
+.bolts { position: absolute; z-index: -1; inset: 0 0 auto 0; width: 100%; height: 75%; pointer-events: none; }
+.bolts path { fill: none; stroke: #cfe3f8; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; opacity: .5; filter: drop-shadow(0 0 4px rgba(150,195,245,.9)) drop-shadow(0 0 14px rgba(110,165,230,.55)); animation: strike 9s linear infinite; }
+.bolts path:nth-child(2n) { animation-delay: -4s; opacity: .3; }
+@keyframes strike { 0%, 78% { opacity: .08; } 80% { opacity: .85; } 82% { opacity: .2; } 84% { opacity: .7; } 92%, 100% { opacity: .08; } }
+.orb { position: absolute; z-index: -1; aspect-ratio: 1; pointer-events: none; }
+.orb-ball { position: absolute; inset: 10%; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #4a5f78 0%, #26364b 36%, #151e2b 68%, #0d131c 100%); box-shadow: inset -22px -30px 56px rgba(0,0,0,.62), inset 14px 16px 38px rgba(220,235,250,.1), 0 0 70px rgba(150,190,235,.16), 0 0 160px rgba(120,170,230,.1); }
+.orb-ball img { width: 44%; height: auto; opacity: .7; filter: brightness(1.15) saturate(.7) drop-shadow(0 0 18px rgba(200,225,250,.45)); }
+.orb-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(200,225,250,.2); mask-image: conic-gradient(#000, transparent 40%, #000 70%, transparent); -webkit-mask-image: conic-gradient(#000, transparent 40%, #000 70%, transparent); animation: spin 36s linear infinite; }
+.orb-ring.two { inset: 4%; border-color: rgba(200,225,250,.12); animation-duration: 54s; animation-direction: reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.floor { position: absolute; z-index: -1; left: 50%; bottom: 0; width: min(1400px, 150%); height: 34%; transform: translateX(-50%) perspective(520px) rotateX(68deg); transform-origin: center top; background-image: linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(60% 90% at 50% 0%, #000 0%, transparent 78%); -webkit-mask-image: radial-gradient(60% 90% at 50% 0%, #000 0%, transparent 78%); }
+.kicker { margin: 0 0 18px; font-size: clamp(1.05rem, 1.6vw, 1.35rem); letter-spacing: -.01em; color: var(--accent-t); }
+h1 { margin: 0; font-weight: 400; line-height: .98; letter-spacing: -.035em; text-wrap: balance; text-shadow: 0 2px 24px rgba(8,12,18,.85); }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border: 0; border-radius: 999px; font: 500 15px Geist, sans-serif; letter-spacing: .01em; cursor: pointer; transition: transform .18s var(--ease), background .18s; }
+.pill:hover { transform: translateY(-2px); }
+.pill-solid { background: rgb(var(--tint)); color: #06101a; }
+.pill-ghost { background: var(--s1); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line2); }
+.pill svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 500; font-size: 20px; letter-spacing: -.04em; }
+.brand img { width: 30px; height: auto; }
+
+/* the form, shared */
+.form { display: grid; gap: 16px; }
+.form label { display: grid; gap: 7px; font-size: 14px; color: var(--ink2); }
+.form input { height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line2); background: #0e1218; color: var(--ink); font: 400 16px Geist, sans-serif; outline: 0; transition: border-color .18s, box-shadow .18s; }
+.form input:focus { border-color: rgb(var(--tint)); box-shadow: 0 0 0 4px rgba(var(--tint), .18); }
+.form .pill { width: 100%; }
+.or { display: flex; align-items: center; gap: 12px; margin: 2px 0; font-size: 13px; color: var(--ink3); }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line2); }
+.links { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0 0; font-size: 14px; }
+.fine { margin: 0; font-size: 13px; color: var(--ink3); }
+
+/* product cards */
+.card { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 22px 20px; border-radius: 14px; color: var(--ink); background: linear-gradient(180deg, #1a2230, #141a24); border: 1px solid rgba(94,170,240,.22); box-shadow: 0 0 60px rgba(47,143,224,.14), 0 24px 48px rgba(0,0,0,.45); }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; filter: saturate(.8) contrast(1.05); }
+.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,19,28,.3) 0%, rgba(13,19,28,.55) 45%, rgba(13,19,28,.95) 100%); }
+.card > strong, .card > em, .card > span { position: relative; z-index: 1; }
+.card strong { font-weight: 500; font-size: 1.35rem; letter-spacing: -.02em; line-height: 1.1; }
+.card em { font-style: normal; font-size: 14px; line-height: 1.45; color: #9fb0c4; }
+.card span { font-size: 13px; font-weight: 600; color: var(--accent-t); }
+.card.center { border-color: rgba(94,170,240,.5); box-shadow: 0 0 90px rgba(47,143,224,.34), 0 30px 60px rgba(0,0,0,.5); }
+
+/* ===== A: split stage ===== */
+#a { grid-template-columns: minmax(0, 1.2fr) minmax(420px, .8fr); }
+#a .stage { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; padding: 36px 56px 48px; }
+#a .orb { right: -90px; top: 60px; width: 430px; }
+#a .copy { margin-top: auto; padding-top: 120px; }
+#a h1 { max-width: 12ch; font-size: clamp(2.6rem, 5vw, 4.75rem); }
+#a .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 44px; height: 210px; }
+#a .card em, #a .card span { display: none; }
+#a .card strong { font-size: 1.1rem; }
+#a .side { display: grid; align-content: center; justify-items: center; padding: 48px; background: var(--s1); border-left: 1px solid var(--line2); }
+#a .box { width: min(380px, 100%); }
+#a h2 { margin: 0 0 6px; font-weight: 400; font-size: 2.25rem; letter-spacing: -.035em; }
+#a .sub { margin: 0 0 28px; color: var(--ink2); }
+#a .form input { background: var(--bg); }
+#a .pill-ghost { background: var(--s2); }
+
+/* ===== B: orb, centered ===== */
+#b { justify-items: center; align-content: start; padding: 28px 24px 64px; }
+#b .top { width: min(1100px, 100%); display: flex; justify-content: space-between; align-items: center; }
+#b .top a.back { color: var(--ink2); font-size: 14px; }
+#b .orb { position: relative; z-index: 0; width: 230px; margin-top: 18px; }
+#b h1 { margin-top: 10px; font-size: clamp(2.4rem, 4.6vw, 3.75rem); text-align: center; }
+#b .sub { margin: 14px 0 28px; color: var(--ink2); text-align: center; }
+.glass { width: min(420px, 100%); padding: 28px; border-radius: 22px; background: rgba(27,33,43,.72); border: 1px solid var(--line2); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 90px rgba(var(--tint), .16), 0 30px 60px rgba(0,0,0,.45); }
+#b .fine { margin-top: 22px; text-align: center; }
+
+/* ===== C: landing ===== */
+#c { justify-items: center; align-content: start; padding: 22px 24px 72px; }
+#c nav { width: min(1180px, 100%); display: flex; align-items: center; gap: 28px; }
+#c nav .sp { flex: 1; }
+#c nav a.l { color: rgba(255,255,255,.72); font-size: 15px; }
+#c nav .pill { min-height: 42px; padding: 0 18px; }
+#c .orb { left: 50%; top: 52px; width: 310px; transform: translateX(-50%); }
+#c .copy { padding-top: 262px; text-align: center; }
+#c h1 { max-width: 15ch; font-size: clamp(2.6rem, 6vw, 5.5rem); }
+#c .cards { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: 18px; align-items: end; width: min(960px, 100%); height: 290px; margin-top: 36px; }
+#c .card { height: 84%; opacity: .9; }
+#c .card.center { height: 100%; opacity: 1; }
+#c .card:not(.center) em, #c .card:not(.center) span { display: none; }
+#c .actions { display: flex; gap: 12px; margin-top: 34px; }
+#c .lede { max-width: 40rem; margin: 30px 0 0; text-align: center; font-size: 1.3rem; line-height: 1.4; letter-spacing: -.015em; color: var(--ink3); }
+#c .lede b { font-weight: 500; color: var(--ink); }
+
+/* ===== D: an app's branded sign-in, same frame, the app's tint ===== */
+#d { --tint: 78,201,160; justify-items: center; align-content: center; padding: 40px 24px; }
+#d .glow { position: absolute; z-index: -1; left: 50%; top: 8%; width: 720px; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(var(--tint), .22), transparent 62%); }
+#d .applogo { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 20px; background: linear-gradient(160deg, #1d3a34, #12201d); border: 1px solid rgba(var(--tint), .5); box-shadow: 0 0 60px rgba(var(--tint), .3); }
+#d .applogo svg { width: 34px; height: 34px; fill: none; stroke: rgb(var(--tint)); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#d h1 { margin-top: 22px; font-size: clamp(2.2rem, 4vw, 3.25rem); text-align: center; }
+#d .sub { margin: 12px 0 26px; color: var(--ink2); text-align: center; }
+#d .acct { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; background: rgba(14,18,24,.7); border: 1px solid var(--line); font-size: 14px; color: var(--ink2); }
+#d .acct img { width: 22px; height: auto; flex: none; }
+#d a { color: rgb(var(--tint)); }
+
+
+/* Emblem treatments without the sphere: ?o=glow (bare emblem on a soft light), ?o=rings (emblem inside the turning rings), ?o=none (no centerpiece). */
+body[data-o] .orb-ball { background: none; box-shadow: none; }
+body[data-o] .orb-ball img { width: 50%; opacity: 1; filter: drop-shadow(0 0 22px rgba(94,170,240,.45)); }
+body[data-o="glow"] .orb-ring { display: none; }
+body[data-o="glow"] .orb::before { content: ""; position: absolute; inset: -30%; border-radius: 50%; background: radial-gradient(circle, rgba(47,143,224,.26), transparent 62%); }
+body[data-o="rings"] .orb-ring { border-color: rgba(94,170,240,.5); }
+body[data-o="rings"] .orb-ring.two { inset: 9%; border-color: rgba(200,225,250,.22); }
+body[data-o="none"] .orb { display: none; }
+body[data-o="none"] #b h1 { margin-top: 90px; }
+body[data-o="none"] #c .copy { padding-top: 110px; }
+body[data-o] #b .orb { width: 190px; }
+body[data-o] #c .orb { width: 240px; top: 76px; }
+body[data-o] #c .copy { padding-top: 250px; }
+body[data-o] #a .orb-ball img { opacity: .5; }
+@media (max-width: 860px) {
+  #a { grid-template-columns: 1fr; }
+  #a .stage { padding: 24px 24px 28px; }
+  #a .copy { padding-top: 40px; }
+  #a .cards, #a .orb { display: none; }
+  #a .side { border-left: 0; border-top: 1px solid var(--line2); padding: 32px 24px 48px; }
+  #b .orb { width: 170px; }
+  #c nav a.l { display: none; }
+  #c .cards { grid-template-columns: 1fr; height: 260px; }
+  #c .card:not(.center) { display: none; }
+  #c .copy { padding-top: 215px; }
+  #c .orb { width: 250px; }
+}
+@media (prefers-reduced-motion: reduce) { .bolts path, .orb-ring { animation: none; } }
+</style></head>
+<body>
+<script>var q = new URLSearchParams(location.search); document.body.dataset.c = q.get("c") || "a"; if (q.get("o")) document.body.dataset.o = q.get("o");</script>
+
+<!-- A -->
+<main class="view" id="a">
+  <section class="stage">
+    <svg class="bolts" viewBox="0 0 800 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M330 0 L312 70 L348 118 L300 196 L336 246"/><path d="M348 118 L392 160 L376 214"/><path d="M560 0 L581 64 L545 130 L593 206 L557 270"/></svg>
+    <div class="orb" aria-hidden="true"><div class="orb-ring"></div><div class="orb-ring two"></div><div class="orb-ball"><img src="../brand/nq-emblem.svg" alt=""></div></div>
+    <a class="brand" href="#"><img src="../brand/nq-emblem.svg" alt="">Netquor</a>
+    <div class="copy">
+      <p class="kicker">Netquor Apps</p>
+      <h1>One account for every Netquor product.</h1>
+      <div class="cards">
+        <div class="card"><img src="../brand/hero/phone.jpg" alt=""><strong>Netquor Phone</strong></div>
+        <div class="card center"><img src="../brand/hero/devices.jpg" alt=""><strong>Netquor Fleet</strong></div>
+        <div class="card"><img src="../brand/hero/door.jpg" alt=""><strong>Digital Access</strong></div>
+      </div>
+    </div>
+  </section>
+  <section class="side">
+    <div class="box">
+      <h2>Log in</h2>
+      <p class="sub">Subscriptions, licenses and billing, in one place.</p>
+      <form class="form" onsubmit="return false">
+        <label>Email<input type="email" value="you@yourshop.com"></label>
+        <label>Password<input type="password" value="passwordpass"></label>
+        <button class="pill pill-solid">Log in</button>
+        <div class="or">or</div>
+        <button class="pill pill-ghost" type="button"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>Log in with a passkey</button>
+        <p class="links"><a href="#">Forgot your password?</a><a href="#">Create an account</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- B -->
+<main class="view" id="b">
+  <svg class="bolts" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M300 0 L282 70 L318 118 L270 196 L306 246 L252 340"/><path d="M905 0 L926 64 L890 130 L938 206 L902 270 L950 372"/><path d="M70 60 L110 128 L84 186 L138 262"/><path d="M1140 90 L1102 150 L1128 214 L1078 292"/></svg>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="top"><a class="brand" href="#"><img src="../brand/nq-emblem.svg" alt="">Netquor</a><a class="back" href="#">Back to netquor.com</a></div>
+  <div class="orb" aria-hidden="true"><div class="orb-ring"></div><div class="orb-ring two"></div><div class="orb-ball"><img src="../brand/nq-emblem.svg" alt=""></div></div>
+  <h1>Log in</h1>
+  <p class="sub">One account for every Netquor product.</p>
+  <div class="glass">
+    <form class="form" onsubmit="return false">
+      <label>Email<input type="email" value="you@yourshop.com"></label>
+      <label>Password<input type="password" value="passwordpass"></label>
+      <button class="pill pill-solid">Log in</button>
+      <button class="pill pill-ghost" type="button"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>Log in with a passkey</button>
+      <p class="links"><a href="#">Forgot your password?</a><a href="#">Create an account</a></p>
+    </form>
+  </div>
+  <p class="fine">Netquor staff: <a href="#">sign in with SSO</a></p>
+</main>
+
+<!-- C -->
+<main class="view" id="c">
+  <svg class="bolts" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M300 0 L282 70 L318 118 L270 196 L306 246 L252 340"/><path d="M905 0 L926 64 L890 130 L938 206 L902 270 L950 372"/><path d="M70 60 L110 128 L84 186 L138 262"/><path d="M1140 90 L1102 150 L1128 214 L1078 292"/></svg>
+  <div class="floor" aria-hidden="true"></div>
+  <nav><a class="brand" href="#"><img src="../brand/nq-emblem.svg" alt="">Netquor</a><span class="sp"></span><a class="l" href="#">Products</a><a class="l" href="#">Support</a><a class="pill pill-solid" href="?c=b">Log in</a></nav>
+  <div class="orb" aria-hidden="true"><div class="orb-ring"></div><div class="orb-ring two"></div><div class="orb-ball"><img src="../brand/nq-emblem.svg" alt=""></div></div>
+  <div class="copy">
+    <p class="kicker">Netquor Apps</p>
+    <h1>One account for every Netquor product.</h1>
+  </div>
+  <div class="cards">
+    <div class="card"><img src="../brand/hero/phone.jpg" alt=""><strong>Netquor Phone</strong></div>
+    <div class="card center"><img src="../brand/hero/devices.jpg" alt=""><strong>Netquor Fleet</strong><em>Netquor Fleet keeps Macs, iPhones and iPads patched and enrolled.</em><span>Plans and pricing</span></div>
+    <div class="card"><img src="../brand/hero/door.jpg" alt=""><strong>Digital Access</strong></div>
+  </div>
+  <p class="lede"><b>Manage subscriptions, licenses and billing for each Netquor product here.</b> Each product is licensed separately.</p>
+  <div class="actions"><a class="pill pill-solid" href="?c=b">Log in</a><a class="pill pill-ghost" href="#">Browse products</a></div>
+</main>
+
+<!-- D -->
+<main class="view" id="d">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="applogo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></div>
+  <h1>Sign in to Netquor Phone</h1>
+  <p class="sub">Business calling with no phone closet.</p>
+  <div class="glass">
+    <p class="acct"><img src="../brand/nq-emblem.svg" alt=""><span>Use your Netquor account to continue to Netquor Phone. It is the same account for every Netquor app.</span></p>
+    <form class="form" onsubmit="return false">
+      <label>Email<input type="email" value="you@yourshop.com"></label>
+      <label>Password<input type="password" value="passwordpass"></label>
+      <button class="pill pill-solid">Continue to Netquor Phone</button>
+      <button class="pill pill-ghost" type="button"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>Log in with a passkey</button>
+      <p class="links"><a href="#">Forgot your password?</a><a href="#">Create a Netquor account</a></p>
+    </form>
+  </div>
+</main>
+</body></html>

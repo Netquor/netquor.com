@@ -1,6 +1,6 @@
 // Copy of /network.html moved out of the markup. Text is trusted static copy; the FAQ answer that quotes a price is a list of parts so the price is a <Price>.
 export interface Feature { icon: string; title: string; text: string }
-export interface Pop { city: string; code: string }
+export interface Pop { city: string; code: string; region: string; abbr: string; country: "US" | "GB" | "JP"; countryName: string }
 export interface Step { n: number; title: string; text: string }
 export interface Fit { title: string; text: string }
 export type AnswerPart = string | { priceKey: string }
@@ -14,13 +14,13 @@ export const features: readonly Feature[] = [
     { icon: "braces", title: "Managed with Netquor SDN", text: "Tunnels, routes and addresses sit in the same dashboard and API as the rest of your Netquor SDN network, with one place to see and change what is announced." },
 ];
 export const locations: readonly Pop[] = [
-    { city: "Chicago", code: "ORD" },
-    { city: "Dallas", code: "DFW" },
-    { city: "New York", code: "NYC" },
-    { city: "Kansas City", code: "MCI" },
-    { city: "Los Angeles", code: "LAX" },
-    { city: "London", code: "LON" },
-    { city: "Tokyo", code: "TYO" },
+    { city: "Chicago", code: "ORD", region: "Illinois", abbr: "IL", country: "US", countryName: "USA" },
+    { city: "Dallas", code: "DFW", region: "Texas", abbr: "TX", country: "US", countryName: "USA" },
+    { city: "New York", code: "NYC", region: "New York", abbr: "NY", country: "US", countryName: "USA" },
+    { city: "Kansas City", code: "MCI", region: "Missouri", abbr: "MO", country: "US", countryName: "USA" },
+    { city: "Los Angeles", code: "LAX", region: "California", abbr: "CA", country: "US", countryName: "USA" },
+    { city: "London", code: "LON", region: "England", abbr: "ENG", country: "GB", countryName: "UK" },
+    { city: "Tokyo", code: "TYO", region: "Tokyo", abbr: "TYO", country: "JP", countryName: "Japan" },
 ];
 export const steps: readonly Step[] = [
     { n: 1, title: "Choose locations", text: "Pick where your addresses should be announced: one location, or several for anycast." },

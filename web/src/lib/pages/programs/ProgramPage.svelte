@@ -29,6 +29,8 @@
     </div>
 </header>
 
+{#if hero.image}<div class="nq-bannerwrap" aria-hidden="true"><img class="nq-banner" src="/brand/hero/{hero.image}.jpg" alt="" loading="lazy" decoding="async"></div>{/if}
+
 {#each page.items as item, i (i)}
     {#if item.kind === "rule"}
         <div class="nq-rule" role="presentation"></div>

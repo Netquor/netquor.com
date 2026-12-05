@@ -7,6 +7,8 @@
     import Price from "#lib/components/Price.svelte";
     import Seo from "#lib/components/Seo.svelte";
     import Builder from "#lib/pages/network/Builder.svelte";
+    import IpAdmin from "#lib/pages/network/IpAdmin.svelte";
+    import { OUTLINES } from "#lib/pages/network/outlines.ts";
     import { DESCRIPTION, faq, features, fits, jsonLd, KEYWORDS, locations, OG_DESCRIPTION, plans, steps, TITLE, TWITTER_DESCRIPTION } from "#lib/pages/network/data.ts";
     import type { PageData } from "./$types";
 
@@ -36,6 +38,8 @@
         </div></div>
     </div>
 </header>
+
+<div class="nq-bannerwrap" aria-hidden="true"><img class="nq-banner" src="/brand/hero/network-fiber.jpg" alt="" loading="lazy" decoding="async"></div>
 
 <main>
     <section class="py-5" id="features">
@@ -67,7 +71,16 @@
             <h2 class="display-6 fw-black text-center mb-4">Where we are</h2>
             <div class="row g-3">
                 {#each locations as l (l.code)}
-                    <div class="col-6 col-md-3"><div class="pop"><strong>{l.city}</strong><span class="text-muted small">{l.code}</span></div></div>
+                    <div class="col-6 col-md-3"><div class="pop nq-pop">
+                        <svg class="nq-outline" viewBox="0 0 48 48" aria-hidden="true"><path d={OUTLINES[l.abbr].d}/><circle class="halo" cx={OUTLINES[l.abbr].dot[0]} cy={OUTLINES[l.abbr].dot[1]} r="3"/><circle cx={OUTLINES[l.abbr].dot[0]} cy={OUTLINES[l.abbr].dot[1]} r="1.8"/></svg>
+                        <strong>{l.city}</strong>
+                        <span class="nq-pop-code">{l.code}</span>
+                        <span class="nq-pop-region"><span class="nq-flag nq-flag-sm" aria-hidden="true">
+                            {#if l.country === "US"}<svg viewBox="0 0 28 20"><rect width="28" height="20" rx="2.5" fill="#f4f6fa"/><path fill="#c8443f" d="M0 0h28v2H0zM0 4h28v2H0zM0 8h28v2H0zM0 12h28v2H0zM0 16h28v2H0z"/><rect width="12" height="11" rx="2" fill="#2c4a86"/><path fill="#f4f6fa" d="M2.500 2.500h1v1h-1zM5.500 2.500h1v1h-1zM8.500 2.500h1v1h-1zM4 5h1v1H4zM7 5h1v1H7zM2.500 7.500h1v1h-1zM5.500 7.500h1v1h-1zM8.500 7.500h1v1h-1z"/></svg>
+                            {:else if l.country === "GB"}<svg viewBox="0 0 28 20"><rect width="28" height="20" rx="2.5" fill="#2c4a86"/><path stroke="#f4f6fa" stroke-width="4" d="M0 0l28 20M28 0L0 20"/><path stroke="#c8443f" stroke-width="1.600" d="M0 0l28 20M28 0L0 20"/><path stroke="#f4f6fa" stroke-width="6" d="M14 0v20M0 10h28"/><path stroke="#c8443f" stroke-width="3.400" d="M14 0v20M0 10h28"/></svg>
+                            {:else}<svg viewBox="0 0 28 20"><rect width="28" height="20" rx="2.5" fill="#f4f6fa"/><circle cx="14" cy="10" r="5.500" fill="#c8443f"/></svg>{/if}
+                        </span><b>{l.abbr}</b>{l.region}, {l.countryName}</span>
+                    </div></div>
                 {/each}
             </div>
             <p class="text-muted small text-center mt-3 mb-0">Need a location that is not listed? Ask. We add capacity where customers need it. See how the network looks from the inside in our <a href="/looking-glass.html">public looking glass</a>.</p>
@@ -107,6 +120,17 @@
             </div>
             <p class="text-muted small text-center mt-3 mb-0">Speeds are "up to" and depend on the endpoints at your end. Fair-use applies. Prices in USD.</p>
             <p class="text-center small mt-2 mb-0"><i class="bi bi-mortarboard text-info me-1"></i> <span class="text-muted">Student or learner? The Homelab plan is half price.</span> <a class="text-info text-decoration-none" href="mailto:hello@netquor.com?subject=Student%20or%20learner%20pricing">Ask us</a></p>
+            <p class="text-center small mt-3 mb-0 text-muted">Already hold an ASN or a prefix? We can administer it for you, from <a class="text-info text-decoration-none" href="#ip-admin"><Price key="network.ip_admin_asn.month" /> a month</a>.</p>
+        </div>
+    </section>
+
+    <section class="py-5" id="ip-admin">
+        <div class="container" style="max-width: 1100px;">
+            <div class="text-center mb-4">
+                <h2 class="display-6 fw-black">IP administration</h2>
+                <p class="text-muted mx-auto" style="max-width: 720px;">For a new ASN holder, someone with a legacy /24, or a small ISP that would rather not hire for the paperwork. We keep the records, the routing and the abuse desk in order; you remain the registrant.</p>
+            </div>
+            <IpAdmin />
         </div>
     </section>
 

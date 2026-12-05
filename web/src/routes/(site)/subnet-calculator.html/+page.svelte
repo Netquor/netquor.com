@@ -66,6 +66,8 @@
     </div>
 </header>
 
+<div class="nq-bannerwrap" aria-hidden="true"><img class="nq-banner" src="/brand/hero/subnet.jpg" alt="" loading="lazy" decoding="async"></div>
+
 <section class="pb-5">
     <div class="container" style="max-width: 900px;">
         <div class="calc-card mb-4">

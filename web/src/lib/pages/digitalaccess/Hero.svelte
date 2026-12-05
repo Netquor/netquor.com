@@ -12,3 +12,6 @@
         </div></div>
     </div>
 </header>
+
+<div class="nq-bannerwrap" aria-hidden="true"><img class="nq-banner" src="/brand/hero/keypad.jpg" alt="" loading="lazy" decoding="async"></div>
+

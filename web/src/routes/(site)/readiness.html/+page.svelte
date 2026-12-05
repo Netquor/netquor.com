@@ -32,6 +32,8 @@
     </div>
 </header>
 
+<div class="nq-bannerwrap" aria-hidden="true"><img class="nq-banner" src="/brand/hero/readiness.jpg" alt="" loading="lazy" decoding="async"></div>
+
 <main use:readiness class="container nq-checks" style="max-width: 900px; padding-bottom: 80px;">
     {#each CHECKLISTS as c (c.key)}<Checklist list={c} />{/each}
 </main>
