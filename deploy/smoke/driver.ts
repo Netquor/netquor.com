@@ -27,6 +27,10 @@ const lead = (base: string, body: object, headers: Record<string, string> = {}) 
     fetch(`${base}/api/lead`, { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json", origin: "https://www.netquor.com", ...headers } });
 
 const SEED_VERSION = Number(process.env.SEED_VERSION);
+// The fake API is one version ahead of the image seed, and the webhook is one ahead of that. Derive them: a seed bump must not
+// collide with the versions this test drives (the web refuses a version it already has).
+const API_VERSION = SEED_VERSION + 1;
+const WEBHOOK_VERSION = SEED_VERSION + 2;
 
 if (phase === "boot") {
     await check("web: / is 200 and shows the image's seed price ($5.95)", async () => { const { r, body } = await page(WEB); eq(r.status, 200, "status"); eq(priceOf(body, "fleet.mac.month"), "$5.95", "price"); });
@@ -41,33 +45,33 @@ if (phase === "boot") {
         for (const p of ["/nq.css", "/nav.css", "/nav.js", "/fx.js", "/analytics.js", "/fleet/site.css", "/fleet/site.js", "/readiness-data.json"]) { const r = await fetch(WEB + p); assert(r.status === 404, `${p} answered ${r.status}`); }
     });
 } else if (phase === "worker") {
-    await check("worker delivery: the API's version 3 reaches web without any webhook", async () => until("version 3", async () => (await detail()).prices.version === 3, 40));
+    await check(`worker delivery: the API's version ${API_VERSION} reaches web without any webhook`, async () => until(`version ${API_VERSION}`, async () => (await detail()).prices.version === API_VERSION, 40));
     await check("web: the next page request shows the API price ($6.40), source poll", async () => {
         eq(priceOf((await page(WEB)).body, "fleet.mac.month"), "$6.40", "price"); eq((await detail()).prices.lastIngestSource, "poll", "source");
     });
 } else if (phase === "webhook") {
     const seed = JSON.parse(await Bun.file("/app/server/data/prices.seed.json").text());
-    const next = { ...seed, version: 4, updatedAt: new Date().toISOString(), source: "webhook", prices: { ...seed.prices, "fleet.mac.month": { ...seed.prices["fleet.mac.month"], amountCents: 650 } } };
+    const next = { ...seed, version: WEBHOOK_VERSION, updatedAt: new Date().toISOString(), source: "webhook", prices: { ...seed.prices, "fleet.mac.month": { ...seed.prices["fleet.mac.month"], amountCents: 650 } } };
     const body = JSON.stringify({ snapshot: next });
     await check("an unsigned webhook is refused (401) and the price stays", async () => {
         eq((await fetch(`${WEB}/hooks/pricing`, { method: "POST", body, headers: { "content-type": "application/json" } })).status, 401, "status");
         eq(priceOf((await page(WEB)).body, "fleet.mac.month"), "$6.40", "price");
     });
-    await check("a signed webhook (version 4, $6.50) is accepted", async () => {
+    await check(`a signed webhook (version ${WEBHOOK_VERSION}, $6.50) is accepted`, async () => {
         const r = await fetch(`${WEB}/hooks/pricing`, { method: "POST", body, headers: { "content-type": "application/json", "x-netquor-signature": sign(body) } });
         eq(r.status, 200, `status ${await r.clone().text()}`);
     });
     await check("the very next page request, through the edge mimic, shows $6.50", async () => eq(priceOf((await page(TRUSTED)).body, "fleet.mac.month"), "$6.50", "price"));
     await check("a stale version is refused (409) and does not roll the price back", async () => {
-        const old = JSON.stringify({ snapshot: { ...next, version: 2 } });
+        const old = JSON.stringify({ snapshot: { ...next, version: SEED_VERSION } });
         const r = await fetch(`${WEB}/hooks/pricing`, { method: "POST", body: old, headers: { "content-type": "application/json", "x-netquor-signature": sign(old) } });
         eq(r.status, 409, "status"); eq(priceOf((await page(WEB)).body, "fleet.mac.month"), "$6.50", "price");
     });
 } else if (phase === "persisted") {
-    await check("after a restart of web: version 4 and $6.50 are still in force (read from the volume)", async () => {
-        eq((await detail()).prices.version, 4, "version"); eq(priceOf((await page(WEB)).body, "fleet.mac.month"), "$6.50", "price");
+    await check(`after a restart of web: version ${WEBHOOK_VERSION} and $6.50 are still in force (read from the volume)`, async () => {
+        eq((await detail()).prices.version, WEBHOOK_VERSION, "version"); eq(priceOf((await page(WEB)).body, "fleet.mac.month"), "$6.50", "price");
     });
-    await check("after the restart the worker does not roll web back (API is still version 3)", async () => { await Bun.sleep(3000); eq((await detail()).prices.version, 4, "version"); });
+    await check(`after the restart the worker does not roll web back (API is still version ${API_VERSION})`, async () => { await Bun.sleep(3000); eq((await detail()).prices.version, WEBHOOK_VERSION, "version"); });
 } else if (phase === "lead") {
     await check("/api/lead through the edge mimic answers 202", async () => {
         const r = await lead(TRUSTED, { name: "Smoke Test", email: "smoke@example.com", message: "hello from the container smoke test" }, { "cf-connecting-ip": "198.51.100.10" });
@@ -98,9 +102,9 @@ if (phase === "boot") {
 } else if (phase === "heartbeat") {
     const first = (await detail()).prices.lastPollOkAt;
     console.log(`  (lastPollOkAt before waiting: ${first}; the worker polls every 60 s)`);
-    await check("the worker's second poll gets a 304 from the fake API and sends a poll.ok heartbeat: lastPollOkAt advances, version stays 4", async () => {
+    await check(`the worker's second poll gets a 304 from the fake API and sends a poll.ok heartbeat: lastPollOkAt advances, version stays ${WEBHOOK_VERSION}`, async () => {
         await until("lastPollOkAt to advance", async () => { const d = await detail(); return d.prices.lastPollOkAt !== null && d.prices.lastPollOkAt !== first; }, 100);
-        eq((await detail()).prices.version, 4, "version");
+        eq((await detail()).prices.version, WEBHOOK_VERSION, "version");
     });
     await check("the fake API saw If-None-Match answered 304 and the bearer token", async () => {
         const s = (await (await fetch("http://fakeapi:9100/__stats")).json()) as { total: number; notModified: number; withBearer: number };
